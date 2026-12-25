@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="You’re invited to a family photo book">
+<meta property="og:description" content="Add your photos and the stories behind them.">
+<title>You’re invited to a family photo book</title>
+<style>
+@font-face{font-family:Head;src:url(h.woff2);font-display:swap}
+@font-face{font-family:Body;src:url(b.woff2);font-display:swap}
+@font-face{font-family:Body;font-weight:600;src:url(s.woff2);font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 24px;background:#F4EDE3;color:#33261F;font:1.125rem/1.5 Body,system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:400px;display:grid;gap:18px}
+[hidden]{display:none!important}
+section{display:grid;gap:18px}
+svg{width:64px;height:64px;margin:0 auto}
+h1{font:600 2.05rem/1.18 Head,Georgia,serif;text-wrap:balance}
+.go,.alt{display:grid;place-items:center;width:100%;min-height:58px;padding:10px 20px;border-radius:19px;font:600 1.15rem/1.3 Body,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.go{background:#A4573E;color:#fff;border:0}
+.alt{background:#FFFEFA;color:#33261F;border:1px solid #DCCFBE}
+.go:active,.alt:active{opacity:.75}
+:focus-visible{outline:3px solid #33261F;outline-offset:3px}
+small{font-size:1rem;color:#6F6258}
+ol{list-style:none;padding:4px 18px;background:#FFFEFA;border-radius:19px;text-align:left}
+li{padding:14px 0}li+li{border-top:1px solid #E5DACB}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 24 24" fill="none" stroke="#A4573E" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S4 15.2 4 9.400A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 20 9.400C20 15.200 12 20 12 20Z"/></svg>
+<section id="invite">
+<h1>You’re invited to a family photo book</h1>
+<p>Add your photos and the stories behind them.</p>
+<a class="go" data-open href="#">Open the book</a>
+<button class="alt" type="button" id="need">I don’t have the app yet</button>
+<small>Your invite works once and lasts 7 days.</small>
+</section>
+<section id="get" hidden>
+<h1 tabindex="-1">Two quick steps</h1>
+<ol>
+<li><b>1. Get Lovebound</b><br>It isn’t in the app stores yet. Ask the person who invited you to send it.</li>
+<li><b>2. Come back to this page</b><br>Tap the link in your message again, then Open the book.</li>
+</ol>
+<a class="go" data-open href="#">I have it. Open the book</a>
+</section>
+<section id="broken" hidden>
+<h1>This link isn’t complete</h1>
+<p>Go back to your message and tap the link again, or ask for a new invite.</p>
+</section>
+<noscript><p>Please open this page in your phone’s usual browser.</p></noscript>
+</main>
+<script>
+// The invite is the part after the #, which browsers never send to the web server.
+function read(){
+  var code=location.hash.slice(1), ok=/^[0-9a-f]{64}$/i.test(code);
+  document.getElementById("broken").hidden=ok;
+  document.getElementById("invite").hidden=!ok;
+  document.getElementById("get").hidden=true;
+  document.querySelectorAll("[data-open]").forEach(function(a){a.href=ok?"lovebound://auth/invite/"+code:"#"});
+}
+document.getElementById("need").onclick=function(){
+  document.getElementById("invite").hidden=true;
+  var g=document.getElementById("get"); g.hidden=false; g.querySelector("h1").focus();
+};
+addEventListener("hashchange",read); read();
+</script>
+</body>
+</html>
