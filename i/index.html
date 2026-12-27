@@ -5,42 +5,138 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta property="og:title" content="You’re invited to a family photo book">
-<meta property="og:description" content="Add your photos and the stories behind them.">
-<title>You’re invited to a family photo book</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src blob: https://hwnszrjdrjcddevtabmt.supabase.co; connect-src https://hwnszrjdrjcddevtabmt.supabase.co; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="You’re invited to add photos">
+<meta property="og:description" content="For a book your family is making.">
+<meta property="og:image" content="https://bookclifflabs.github.io/i/card.png">
+<title>Lovebound</title>
 <style>
 @font-face{font-family:Head;src:url(h.woff2);font-display:swap}
 @font-face{font-family:Body;src:url(b.woff2);font-display:swap}
 @font-face{font-family:Body;font-weight:600;src:url(s.woff2);font-display:swap}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 24px;background:#F4EDE3;color:#33261F;font:1.125rem/1.5 Body,system-ui,sans-serif;text-align:center}
-main{width:100%;max-width:400px;display:grid;gap:18px}
+body{min-height:100vh;min-height:100dvh;background:#F4EDE3;color:#33261F;font:1.125rem/1.5 Body,system-ui,sans-serif}
+main{width:100%;max-width:440px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:22px 24px 28px;display:flex;flex-direction:column}
 [hidden]{display:none!important}
-section{display:grid;gap:18px}
-svg{width:64px;height:64px;margin:0 auto}
-h1{font:600 2.05rem/1.18 Head,Georgia,serif;text-wrap:balance}
-.go,.alt{display:grid;place-items:center;width:100%;min-height:58px;padding:10px 20px;border-radius:19px;font:600 1.15rem/1.3 Body,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.go{background:#A4573E;color:#fff;border:0}
-.alt{background:#FFFEFA;color:#33261F;border:1px solid #DCCFBE}
-.go:active,.alt:active{opacity:.75}
+.brand{font:600 1.2rem/1.3 Head,Georgia,serif;text-align:center;padding-bottom:18px}
+section{flex:1;display:flex;flex-direction:column;gap:18px;text-align:center}
+section.mid{justify-content:center}
+h1{font:600 2.05rem/1.18 Head,Georgia,serif;text-wrap:balance;outline:0}
+h2{font:600 1.6rem/1.25 Head,Georgia,serif;outline:0}
+p{text-wrap:pretty}
+b{font-weight:600}
+button,.go,.alt,.link{font:600 1.15rem/1.3 Body,system-ui,sans-serif;cursor:pointer;text-decoration:none;border:0}
+.go,.alt{display:grid;place-items:center;width:100%;min-height:60px;padding:10px 20px;border-radius:19px}
+.go{background:#A4573E;color:#FFFEFA}
+.alt{background:#DDE5D0;color:#3C5034}
+.link{display:block;margin:0 auto;padding:12px 16px;background:none;color:#7E3C29;font-size:1.05rem}
+.go:active,.alt:active,.link:active{opacity:.7}
+button:disabled{opacity:.55}
 :focus-visible{outline:3px solid #33261F;outline-offset:3px}
-small{font-size:1rem;color:#6F6258}
+h1:focus-visible{outline:0}
+small,.soft{font-size:1rem;color:#6F6258}
+.pair{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;margin-top:auto}
+.foot{margin-top:auto;display:grid;gap:12px}
+.heart{width:64px;height:64px;margin:0 auto}
+.book{width:min(74%,280px);aspect-ratio:11/8.5;margin:6px auto 10px;border-radius:3px 8px 8px 3px;position:relative;overflow:hidden;box-shadow:0 10px 22px rgba(51,38,31,.28);display:flex;flex-direction:column;align-items:center}
+.book:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,26,18,.2),rgba(255,255,255,.14) 2%,rgba(40,26,18,.03) 4%,rgba(40,26,18,.24) 5.6%,rgba(255,255,255,.2) 7%,rgba(255,255,255,0) 10%)}
+.book img{width:78%;height:60%;object-fit:cover;margin:7% 0 0 6%}
+.book span{font:600 1.35rem/1.2 Head,Georgia,serif;margin:auto 0;padding:0 8% 0 14%;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:1rem}
+.shot{width:100%;max-height:46vh;aspect-ratio:1;object-fit:contain;border-radius:16px;background:#E6D9C8}
+label{display:block;text-align:left}
+textarea{width:100%;font:1.125rem/1.45 Body,system-ui,sans-serif;color:inherit;background:#FFFEFA;border:1px solid #D9CCB8;border-radius:16px;padding:15px;resize:none}
+textarea:focus{outline:2px solid #33261F;outline-offset:-1px}
+.bar{height:8px;border-radius:4px;background:#E6D9C8;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#5F7358;transition:width .3s}
+.fan{height:150px;position:relative;margin:4px 0 14px}
+.fan img{position:absolute;left:50%;top:8px;width:128px;height:128px;object-fit:cover;border:6px solid #FFFEFA;box-shadow:0 4px 12px rgba(51,38,31,.25);transform:translateX(-50%)}
+.fan img:nth-child(1){transform:translateX(-108%) rotate(-7deg)}
+.fan img:nth-child(2){transform:translateX(8%) rotate(6deg)}
+.fan img:nth-child(3){transform:translateX(-50%) rotate(-1deg)}
+.pile{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+.pile button{padding:0;background:#FBF7F0;border:1px solid #D9CCB8;border-radius:16px;overflow:hidden;color:inherit;font-size:1rem}
+.pile img,.pile .none{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#E6D9C8}
+.pile div{display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 12px;font-weight:400}
+.pile div span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pile svg{width:24px;height:24px;fill:none;stroke:#A4573E;stroke-width:1.7;stroke-linejoin:round}
+.pile [aria-pressed=true] svg{fill:#A4573E}
+.warn{background:#F6E2B4;color:#6B4A10;border-radius:16px;padding:14px 16px;text-align:left}
 ol{list-style:none;padding:4px 18px;background:#FFFEFA;border-radius:19px;text-align:left}
 li{padding:14px 0}li+li{border-top:1px solid #E5DACB}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<svg viewBox="0 0 24 24" fill="none" stroke="#A4573E" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S4 15.2 4 9.400A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 20 9.400C20 15.200 12 20 12 20Z"/></svg>
-<section id="invite">
-<h1>You’re invited to a family photo book</h1>
+<div class="brand">Lovebound</div>
+
+<section id="wait" class="mid" aria-live="polite"><p class="soft">Opening your invitation…</p></section>
+
+<section id="hello" hidden>
+<div class="book" id="book"></div>
+<h1 tabindex="-1" id="hi"></h1>
+<p id="want"></p>
+<button class="go" type="button" id="choose">Choose photos</button>
+<button class="go" type="button" id="tell" hidden>Write a story</button>
+<small id="fine">Fewer is fine, and so is more.</small>
+<small>Only the people in this book see what you add.</small>
+<a class="link" data-open href="#" style="margin-top:auto">Have the app? Open it there</a>
+</section>
+
+<section id="each" hidden>
+<div class="row"><span id="count"></span><span class="soft" id="going" aria-live="polite"></span></div>
+<img class="shot" id="shot" alt="The photo you chose">
+<label for="who"><h2 id="ask">Who’s in this one?</h2></label>
+<textarea id="who" rows="2" maxlength="600" placeholder="Lily, picking flowers" autocapitalize="sentences"></textarea>
+<small style="text-align:left">Type, or tap the microphone on your keyboard and talk.</small>
+<div class="pair"><button class="alt" type="button" id="skip">Skip</button><button class="go" type="button" id="next">Next photo</button></div>
+</section>
+
+<section id="story" hidden>
+<label for="tale" style="text-align:center"><h1 tabindex="-1">A story, too?</h1></label>
+<p id="storyfor"></p>
+<textarea id="tale" rows="7" maxlength="4000" placeholder="I’ll never forget the summer when…" autocapitalize="sentences"></textarea>
+<small style="text-align:left">Type, or tap the microphone on your keyboard and talk.</small>
+<div class="pair"><button class="alt" type="button" id="nostory">Not now</button><button class="go" type="button" id="sendstory">Send my story</button></div>
+</section>
+
+<section id="sending" class="mid" hidden aria-live="polite">
+<h1 tabindex="-1">Sending your photos</h1>
+<div class="bar"><i id="fill"></i></div>
+<p id="howfar"></p>
+<small>Keep this page open until they’re all in.</small>
+</section>
+
+<section id="thanks" hidden>
+<div class="fan" id="fan"></div>
+<h1 tabindex="-1" id="thank"></h1>
+<p id="where"></p>
+<div class="warn" id="lost" hidden role="alert"></div>
+<button class="go" type="button" id="again" hidden>Try again</button>
+<button class="go" type="button" id="done">I’m done</button>
+<button class="alt" type="button" id="more">Add more photos</button>
+<small id="extra">Extras go in the maybe pile, where everyone can love their favorites.</small>
+<button class="link" type="button" id="see" hidden>See the maybe pile</button>
+</section>
+
+<section id="pile" hidden>
+<h1 tabindex="-1">The maybe pile</h1>
+<p>Extra photos. Tap a heart on the ones you love.</p>
+<div class="pile" id="all"></div>
+<div class="foot"><button class="alt" type="button" id="back">Back</button></div>
+</section>
+
+<section id="invite" class="mid" hidden>
+<svg class="heart" viewBox="0 0 24 24" fill="none" stroke="#A4573E" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S4 15.200 4 9.400A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 20 9.400C20 15.200 12 20 12 20Z"/></svg>
+<h1 tabindex="-1">You’re invited to a family photo book</h1>
 <p>Add your photos and the stories behind them.</p>
 <a class="go" data-open href="#">Open the book</a>
 <button class="alt" type="button" id="need">I don’t have the app yet</button>
-<small>Your invite works once and lasts 7 days.</small>
+<button class="link" type="button" id="retry" hidden>Try this page again</button>
 </section>
-<section id="get" hidden>
+
+<section id="get" class="mid" hidden>
 <h1 tabindex="-1">Two quick steps</h1>
 <ol>
 <li><b>1. Get Lovebound</b><br>It isn’t in the app stores yet. Ask the person who invited you to send it.</li>
@@ -48,26 +144,282 @@ li{padding:14px 0}li+li{border-top:1px solid #E5DACB}
 </ol>
 <a class="go" data-open href="#">I have it. Open the book</a>
 </section>
-<section id="broken" hidden>
-<h1>This link isn’t complete</h1>
+
+<section id="over" class="mid" hidden>
+<h1 tabindex="-1">This link has run out</h1>
+<p>Ask the person who sent it for a new one. Anything you already added is safe.</p>
+</section>
+
+<section id="broken" class="mid" hidden>
+<h1 tabindex="-1">This link isn’t complete</h1>
 <p>Go back to your message and tap the link again, or ask for a new invite.</p>
 </section>
 <noscript><p>Please open this page in your phone’s usual browser.</p></noscript>
+<input id="files" type="file" accept="image/*" multiple hidden>
 </main>
 <script>
-// The invite is the part after the #, which browsers never send to the web server.
-function read(){
-  var code=location.hash.slice(1), ok=/^[0-9a-f]{64}$/i.test(code);
-  document.getElementById("broken").hidden=ok;
-  document.getElementById("invite").hidden=!ok;
-  document.getElementById("get").hidden=true;
-  document.querySelectorAll("[data-open]").forEach(function(a){a.href=ok?"lovebound://auth/invite/"+code:"#"});
+"use strict";
+// The invite is the part after the #, which browsers never send to the web server. This page keeps
+// nothing: no names, photos or code are stored in it or on the phone.
+var API="https://hwnszrjdrjcddevtabmt.supabase.co/functions/v1/helper";
+var BIG=4096; // Longest side sent. More than the largest page needs in print.
+var $=function(id){return document.getElementById(id)};
+var token="",me=null,photos=[],at=0,pile=false,storyDone=false;
+
+function show(id){
+  document.querySelectorAll("main>section").forEach(function(s){s.hidden=s.id!==id});
+  scrollTo(0,0);
+  var h=$(id).querySelector("[tabindex]"); if(h) h.focus({preventScroll:true});
 }
-document.getElementById("need").onclick=function(){
-  document.getElementById("invite").hidden=true;
-  var g=document.getElementById("get"); g.hidden=false; g.querySelector("h1").focus();
+function many(n,one){return n+" "+one+(n===1?"":"s")}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function bold(el,parts){ // Text and bold text, never HTML from outside.
+  el.replaceChildren.apply(el,parts.map(function(p){
+    if(typeof p==="string") return p;
+    var b=document.createElement("b"); b.textContent=p[0]; return b;
+  }));
+}
+async function ask(what,more){
+  var stop=new AbortController(), t=setTimeout(function(){stop.abort()},25000);
+  try{
+    var res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"omit",signal:stop.signal,
+      body:JSON.stringify(Object.assign({do:what,token:token},more))});
+    var said=await res.json();
+    if(!res.ok) throw Object.assign(new Error(said.error||"failed"),{known:said.error&&said.error!=="failed"});
+    return said;
+  }finally{clearTimeout(t)}
+}
+/** Tries again by itself when the connection drops. */
+async function keep(run){
+  for(var n=0;;n++) try{return await run()}catch(e){if(e.known||n>=3) throw e; await wait(800*Math.pow(2,n))}
+}
+
+// Opening ------------------------------------------------------------------------------------------
+async function open(){
+  token=location.hash.slice(1); me=null;
+  var ok=/^[0-9a-f]{64}$/i.test(token);
+  document.querySelectorAll("[data-open]").forEach(function(a){a.href=ok?"lovebound://auth/invite/"+token:"#"});
+  if(!ok) return show("broken");
+  show("wait");
+  try{me=await keep(function(){return ask("open")})}
+  catch(e){
+    if(e.message==="link_over") return show("over");
+    $("retry").hidden=false; return show("invite");
+  }
+  if(!me.asked) return show("invite");
+  pile=me.pile>0; storyDone=me.story_sent;
+  if(me.done||(me.wanted&&me.sent>=me.wanted&&(!me.story||storyDone))) thanks(); else hello();
+}
+function from(){return me.from||"Your family"}
+function hello(){
+  var book=$("book"), color=/^#[0-9a-f]{6}$/i.test(me.color||"")?me.color:"#EFE8DC";
+  var v=[1,3,5].map(function(i){return parseInt(color.slice(i,i+2),16)});
+  book.style.background=color;
+  book.style.color=v[0]*.3+v[1]*.59+v[2]*.11<140?"#FBF3E6":"#33261F";
+  book.replaceChildren();
+  if(me.cover){var i=new Image(); i.alt=""; i.src=me.cover; i.onerror=function(){i.remove()}; book.append(i)}
+  var t=document.createElement("span"); t.textContent=me.title; book.append(t);
+  $("hi").textContent="Hi "+me.name;
+  var left=Math.max(0,me.wanted-me.sent), story=me.story&&!storyDone;
+  var also=story?(left?" and a story":" a story"):"";
+  if(me.sent&&left) bold($("want"),[many(me.sent,"photo")+" in, thank you. "+from()+" would love ",[left+" more"+(story?" and a story":"")],"."]);
+  else bold($("want"),[from()+" would love",[(left?" "+many(left,"photo"):"")+also]," from you."]);
+  $("choose").hidden=!left; $("fine").hidden=!left; $("tell").hidden=!!left;
+  show("hello");
+}
+
+// Photos --------------------------------------------------------------------------------------------
+/** When a JPEG says it was taken. Read before the photo is made smaller, which drops everything else in it, such as the place. */
+async function taken(file){
+  try{
+    var v=new DataView(await file.slice(0,262144).arrayBuffer()), p=2;
+    if(v.getUint16(0)!==0xFFD8) return null;
+    while(p+4<v.byteLength){
+      var mark=v.getUint16(p), len=v.getUint16(p+2);
+      if(mark===0xFFE1&&v.getUint32(p+4)===0x45786966) break;
+      if((mark&0xFF00)!==0xFF00||mark===0xFFDA) return null;
+      p+=2+len;
+    }
+    var t=p+10, le=v.getUint16(t)===0x4949;
+    var find=function(dir,tag){
+      for(var i=0,n=v.getUint16(dir,le);i<n;i++){var e=dir+2+i*12; if(v.getUint16(e,le)===tag) return v.getUint32(e+8,le)}
+      return 0;
+    };
+    var sub=find(t+v.getUint32(t+4,le),0x8769), when=sub&&find(t+sub,0x9003);
+    if(!when) return null;
+    for(var s="",i=0;i<19;i++) s+=String.fromCharCode(v.getUint8(t+when+i));
+    var m=/^(\d{4}):(\d\d):(\d\d) (\d\d:\d\d:\d\d)$/.exec(s);
+    var d=m&&new Date(m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]);
+    return d&&!isNaN(d)?d.toISOString():null;
+  }catch(e){return null}
+}
+function picture(url){
+  return new Promise(function(yes,no){var i=new Image(); i.onload=function(){yes(i)}; i.onerror=no; i.src=url});
+}
+async function ready(p){
+  if(p.blob) return;
+  p.taken=await taken(p.file);
+  var img=await picture(p.url), w=img.naturalWidth, h=img.naturalHeight, k=Math.min(1,BIG/Math.max(w,h));
+  var c=document.createElement("canvas"); c.width=Math.round(w*k); c.height=Math.round(h*k);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  p.blob=await new Promise(function(r){c.toBlob(r,"image/jpeg",.93)});
+  p.w=c.width; p.h=c.height; c.width=c.height=0;
+  if(!p.blob) throw Object.assign(new Error("unreadable"),{known:true});
+}
+async function send(p){
+  p.state="going"; draw();
+  try{
+    await ready(p);
+    var to=await keep(function(){return ask("add",{photo:p.id,width:p.w,height:p.h,taken:p.taken})});
+    p.known(true);
+    if(to.url) await keep(async function(){
+      var res=await fetch(to.url,{method:"PUT",headers:{"Content-Type":"image/jpeg"},credentials:"omit",body:p.blob});
+      // Already there from a try whose answer never came back.
+      if(!res.ok&&res.status!==409&&!/duplicate|exists/i.test(await res.text())) throw new Error("send");
+    });
+    var got=await keep(function(){return ask("sent",{photo:p.id})});
+    if(got.where==="missing") throw new Error("send");
+    p.where=got.where; p.state="in"; p.blob=null;
+    if(p.where==="maybe") pile=true; else me.sent++;
+  }catch(e){p.state="lost"; p.why=e.message}
+  draw();
+}
+var line=Promise.resolve();
+function sendAll(list){line=list.reduce(function(q,p){return q.then(function(){return send(p)})},line); return line}
+function draw(){
+  var all=photos.length, now=photos.filter(function(p){return p.state==="in"||p.state==="lost"}).length;
+  $("fill").style.width=(all?now/all*100:0)+"%";
+  $("howfar").textContent=now+" of "+all;
+  var p=photos[at]; if(p) $("going").textContent=p.state==="in"?"Sent ✓":p.state==="lost"?"":"Sending…";
+}
+addEventListener("beforeunload",function(e){
+  if(photos.some(function(p){return p.state==="waiting"||p.state==="going"})) e.preventDefault();
+});
+function uuid(){
+  if(crypto.randomUUID) return crypto.randomUUID();
+  var b=crypto.getRandomValues(new Uint8Array(16)); b[6]=b[6]&15|64; b[8]=b[8]&63|128;
+  return Array.from(b,function(x,i){return (i===4||i===6||i===8||i===10?"-":"")+x.toString(16).padStart(2,"0")}).join("");
+}
+$("files").onchange=function(){
+  var chosen=Array.from(this.files).filter(function(f){return !f.type||f.type.indexOf("image/")===0}).slice(0,60);
+  this.value="";
+  if(!chosen.length) return;
+  photos=chosen.map(function(f){
+    var p={id:uuid(),file:f,url:URL.createObjectURL(f),state:"waiting"};
+    p.added=new Promise(function(r){p.known=r}); return p;
+  });
+  sendAll(photos); at=0;
+  if(me.captions) each(); else after();
 };
-addEventListener("hashchange",read); read();
+function pick(){$("files").click()}
+$("choose").onclick=$("more").onclick=pick;
+
+// One question for each photo -----------------------------------------------------------------------
+function each(){
+  $("count").textContent="Photo "+(at+1)+" of "+photos.length;
+  $("shot").src=photos[at].url; $("who").value=photos[at].words||"";
+  $("next").textContent=at+1<photos.length?"Next photo":"Finish";
+  draw(); show("each");
+}
+var words=[];
+function say(photo,text){
+  // Goes by itself once the photo is known; the last screen waits for it.
+  words.push({photo:photo,text:text,run:(async function(){
+    if(photo) await photo.added;
+    await keep(function(){return ask("words",{photo:photo&&photo.id,words:text})});
+  })().then(function(){return true},function(){return false})});
+}
+function on(text){
+  if(text){photos[at].words=text; say(photos[at],text)}
+  if(++at<photos.length) each(); else after();
+}
+$("skip").onclick=function(){on("")};
+$("next").onclick=function(){on($("who").value.trim())};
+
+// The end ---------------------------------------------------------------------------------------------
+function after(){
+  if(me.story&&!storyDone) return story();
+  finish();
+}
+function story(){$("storyfor").textContent=from()+" would love one from you. A few lines is plenty."; show("story")}
+$("tell").onclick=story;
+$("nostory").onclick=function(){storyDone=true; finish()};
+$("sendstory").onclick=function(){
+  var text=$("tale").value.trim(); if(!text) return $("tale").focus();
+  storyDone=true; say(null,text); finish();
+};
+async function finish(){
+  if(photos.some(function(p){return p.state!=="in"&&p.state!=="lost"})) show("sending");
+  await line;
+  // A photo that never got through leaves its words waiting, so they aren't waited for.
+  var lost=photos.filter(function(p){return p.state==="lost"});
+  var said=await Promise.all(words.filter(function(w){return !w.photo||w.photo.state==="in"}).map(function(w){return w.run.then(function(ok){return ok?null:w})}));
+  thanks(lost,said.filter(Boolean));
+}
+function thanks(lost,unsaid){
+  lost=lost||[]; unsaid=unsaid||[];
+  var got=photos.filter(function(p){return p.state==="in"}), extras=got.filter(function(p){return p.where==="maybe"}).length;
+  $("fan").replaceChildren.apply($("fan"),got.slice(0,3).map(function(p){var i=new Image(); i.alt=""; i.src=p.url; return i}));
+  $("fan").hidden=!got.length;
+  $("thank").textContent=(got.length||!lost.length?"Thank you, ":"Almost there, ")+me.name;
+  var all=me.sent, text=all?(all===1?"Your photo is":"Your "+all+" photos are")+" in "+from()+"’s book.":me.story?from()+" will see what you wrote.":"";
+  if(extras) text+=" "+many(extras,"extra")+(extras===1?" is":" are")+" in the maybe pile.";
+  $("where").textContent=text;
+  $("lost").hidden=$("again").hidden=!lost.length&&!unsaid.length;
+  $("lost").textContent=lost.some(function(p){return p.why==="enough_photos"})
+    ?"That’s as many photos as one person can add. The rest didn’t go in."
+    :lost.length?many(lost.length,"photo")+" didn’t get through. Check your connection and try again."
+    :"Your words didn’t get through. Check your connection and try again.";
+  if(lost.length&&lost.every(function(p){return p.why==="enough_photos"||p.why==="unreadable"})) $("again").hidden=true;
+  $("again").onclick=function(){
+    lost.forEach(function(p){p.state="waiting"}); draw();
+    unsaid.forEach(function(w){words.splice(words.indexOf(w),1); say(w.photo,w.text)});
+    sendAll(lost); finish();
+  };
+  $("done").hidden=me.done||!$("again").hidden;
+  $("see").hidden=!pile; $("extra").hidden=me.done&&!pile;
+  if(me.done) $("where").textContent=text+" You can close this page.";
+  show("thanks");
+}
+$("done").onclick=async function(){
+  this.disabled=true;
+  try{await keep(function(){return ask("done")}); me.done=true; thanks()}
+  catch(e){$("lost").textContent="That didn’t go through. Check your connection and try again."; $("lost").hidden=false}
+  this.disabled=false;
+};
+
+// The maybe pile ---------------------------------------------------------------------------------------
+$("see").onclick=async function(){
+  this.disabled=true;
+  try{
+    var list=(await keep(function(){return ask("pile")})).photos;
+    $("all").replaceChildren.apply($("all"),list.map(card)); show("pile");
+  }catch(e){$("lost").textContent="We couldn’t open the pile. Please try again."; $("lost").hidden=false}
+  this.disabled=false;
+};
+function card(p){
+  var b=document.createElement("button"), pic=p.url?new Image():document.createElement("span"), row=document.createElement("div");
+  b.type="button";
+  if(p.url){pic.alt=""; pic.loading="lazy"; pic.src=p.url}else pic.className="none";
+  var name=document.createElement("span"); name.textContent="From "+p.sender;
+  var heart=$("invite").querySelector("svg").cloneNode(true); heart.removeAttribute("class"); heart.removeAttribute("fill"); heart.removeAttribute("stroke");
+  var n=document.createElement("b");
+  var paint=function(){
+    b.setAttribute("aria-pressed",p.mine); n.textContent=p.hearts||"";
+    b.setAttribute("aria-label","Photo from "+p.sender+". "+many(p.hearts,"heart")+". Tap to "+(p.mine?"take back your heart":"give a heart"));
+  };
+  b.onclick=async function(){
+    var flip=function(){p.mine=!p.mine; p.hearts+=p.mine?1:-1; paint()};
+    flip(); b.disabled=true;
+    try{await ask("heart",{photo:p.id,loved:p.mine})}catch(e){flip()}
+    b.disabled=false;
+  };
+  row.append(name,heart,n); b.append(pic,row); paint(); return b;
+}
+$("back").onclick=function(){show("thanks")};
+$("need").onclick=function(){show("get")};
+$("retry").onclick=open;
+addEventListener("hashchange",open); open();
 </script>
 </body>
 </html>
